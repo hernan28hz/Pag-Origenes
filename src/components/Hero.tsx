@@ -5,16 +5,10 @@ import { useEffect, useRef } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import type { Dictionary } from "@/content";
-import { images } from "@/content/site";
+import { brandImages, heroImages } from "@/content/site";
 
 /** Secuencia del recorrido: del paisaje a la taza. */
-const FRAMES = [
-  { src: images.landscape, position: "50% 60%" },
-  { src: images.crops, position: "50% 50%" },
-  { src: images.cherries, position: "45% 45%" },
-  { src: images.preparation, position: "50% 40%" },
-  { src: images.cup, position: "50% 55%" },
-];
+const FRAMES = heroImages;
 
 export function Hero({ dict }: { dict: Dictionary }) {
   const section = useRef<HTMLElement>(null);
@@ -123,10 +117,10 @@ export function Hero({ dict }: { dict: Dictionary }) {
 
         <div className="hero__intro">
           <Image
-            src={images.logo}
+            src={brandImages.logo}
             alt="Orígenes Coffee"
-            width={1484}
-            height={559}
+            width={856}
+            height={291}
             priority
             sizes="230px"
             className="hero__mark hero-enter"

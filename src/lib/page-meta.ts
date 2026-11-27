@@ -11,7 +11,7 @@ export async function pageMetadata(params: Promise<{ lang: string }>, slug: Page
   const description = {
     nosotros: d.about.lead,
     experiencia: d.team.subtitle,
-    alquimia: d.alquimia.text,
+    coleccion: d.alquimia.text,
     contacto: d.contact.text,
   }[slug];
   const title = `${label} — Orígenes Coffee`;

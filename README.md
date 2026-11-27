@@ -10,9 +10,19 @@ npm install
 npm run dev        # desarrollo → http://localhost:3000 (redirige a /es)
 
 
-npm run build      # build de producción
-npm start          # servir el build
+npm run build      # exportación estática → carpeta out/
 ```
+
+## Despliegue en Hostinger (Sitio web PHP/HTML)
+
+El sitio se exporta como HTML estático (`output: "export"`), así que no necesita Node en el servidor.
+
+1. Crear `.env.local` con al menos `NEXT_PUBLIC_SITE_URL=https://su-dominio.com` (y `NEXT_PUBLIC_WHATSAPP_NUMBER` si aplica). Estas variables se fijan **al compilar**.
+2. `npm run build` → genera `out/`. Antes de compilar, `scripts/optimize-images.mjs` crea versiones WebP de cada foto de `public/images/` en `public/_img/` (solo las nuevas o modificadas); el sitio sirve el tamaño adecuado a cada pantalla.
+3. Subir **el contenido** de `out/` (no la carpeta) a `public_html/` con el Administrador de archivos o FTP. Incluir el archivo oculto `.htaccess`.
+4. Formulario: en el servidor, copiar `public_html/api/config.example.php` como `public_html/api/config.php` y completar las credenciales de Resend.
+
+`.htaccess` redirige `/` → `/es/`, fuerza HTTPS, sirve `404.html` y bloquea el acceso a `config.php`.
 
 
 ## Ejecutar en desarrollo
@@ -63,15 +73,17 @@ Después de cambiar fotos, recarga la página (en producción, vuelve a ejecutar
 ## Integraciones
 
 ### Formulario comercial → correo (Resend)
-`src/app/api/contact/route.ts` valida la solicitud y la envía por correo con la API de [Resend](https://resend.com).
+`public/api/contact.php` (servido en `/api/contact.php`) valida la solicitud y la envía por correo con la API de [Resend](https://resend.com). Las credenciales van en `api/config.php` en el servidor (plantilla: `api/config.example.php`; no se sube al repositorio):
 
-```
-RESEND_API_KEY=...
-CONTACT_TO_EMAIL=comercial@dominio.com          # admite varios separados por coma
-CONTACT_FROM_EMAIL="Orígenes Coffee <web@dominio.com>"   # remitente verificado en Resend
+```php
+'RESEND_API_KEY'     => '...',
+'CONTACT_TO_EMAIL'   => 'comercial@dominio.com',               // admite varios separados por coma
+'CONTACT_FROM_EMAIL' => 'Orígenes Coffee <web@dominio.com>',   // remitente verificado en Resend
 ```
 
-**Mientras no existan estas variables, la API responde 503 y el formulario informa al usuario que el envío en línea aún no está habilitado, invitándolo a escribir por WhatsApp. No se simula ningún envío.**
+El formulario no funciona con `npm run dev` (no hay PHP); se prueba en el hosting.
+
+**Mientras no exista `config.php`, la API responde 503 y el formulario informa al usuario que el envío en línea aún no está habilitado, invitándolo a escribir por WhatsApp. No se simula ningún envío.**
 
 ### WhatsApp
 - `NEXT_PUBLIC_WHATSAPP_NUMBER` = número corporativo internacional sin `+` (p. ej. `573001234567`).
@@ -107,7 +119,7 @@ Completar en `src/content/site.ts` cuando la casa matriz la confirme:
   | `/es` | Hero + Orígenes (`#origenes`) + Portafolio (`#portafolio`) + cierre |
   | `/es/nosotros` | Quiénes somos + Misión y visión (`#mision`) + El café empieza con su gente |
   | `/es/experiencia` | Equipo / grupo económico |
-  | `/es/alquimia` | Alquimia |
+  | `/es/coleccion` | Colección (Alquimia) |
   | `/es/contacto` | Contacto comercial (admite `?origen=` y `?variedad=` para preseleccionar el formulario) |
 
 - Header transparente, sin logo ni menú hamburguesa, alineado a la derecha. En el inicio solo se ve ES / EN al cargar; la navegación aparece al empezar a desplazarse. En móvil es una fila horizontal deslizable.

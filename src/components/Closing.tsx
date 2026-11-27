@@ -1,6 +1,6 @@
 import Image from "next/image";
 import type { Dictionary } from "@/content";
-import { images, type Locale } from "@/content/site";
+import { brandImages, closingImages, type Locale } from "@/content/site";
 import { SplitLines } from "./SplitLines";
 import { Footer } from "./Footer";
 
@@ -10,11 +10,11 @@ export function Closing({ dict, locale }: { dict: Dictionary; locale: Locale }) 
   return (
     <section className="closing" data-header="dark" aria-labelledby="closing-title">
       <div className="media" data-parallax="0.12">
-        <Image className="media__img" src={images.cup} alt="" fill sizes="100vw" style={{ objectPosition: "50% 55%" }} />
+        <Image className="media__img" src={closingImages.background} alt="" fill sizes="100vw" style={{ objectPosition: "50% 55%" }} />
       </div>
       <div className="closing__copy">
         <Image
-          src={images.mark}
+          src={brandImages.mark}
           alt=""
           width={56}
           height={62}

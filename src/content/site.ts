@@ -31,7 +31,7 @@ export const CORPORATE_WHATSAPP: string | null =
  * Páginas independientes del sitio (además del inicio).
  * El inicio contiene Hero + Orígenes + Portafolio.
  */
-export const pageSlugs = ["nosotros", "experiencia", "alquimia", "contacto"] as const;
+export const pageSlugs = ["nosotros", "experiencia", "coleccion", "contacto"] as const;
 export type PageSlug = (typeof pageSlugs)[number];
 
 /**
@@ -131,33 +131,82 @@ export const WHATSAPP_NUMBER: string | null =
  */
 export const socialLinks: { label: string; href: string }[] = [];
 
-/**
- * Imágenes. Varias se reutilizan de forma provisional (solo hay 7
- * fotografías disponibles). Reemplazar por fotografía propia de cada
- * país, territorio y variedad en cuanto exista.
- */
-export const images = {
-  landscape: "/images/montana-cafe.jpg",
-  crops: "/images/fruta-cafe.jpg",
-  cherries: "/images/cosecha-cafe.jpg",
-  producer: "/images/cosecha2.jpg",
-  preparation: "/images/preparacion-cafe.jpg",
-  cup: "/images/taza-cafe.jpg",
-  bar: "/images/bar-cafe.jpg",
-  logo: "/images/logo-origenes.png",
-  mark: "/images/logo-icono.png",
+/* ══════════════════════════════════════════════════════════════════
+ *  IMÁGENES DEL SITIO — organizadas por página y sección
+ *
+ *  Cada sección tiene sus propias rutas: cambiar una foto aquí solo
+ *  afecta a esa sección. Para reutilizar una foto en otra sección,
+ *  copia la misma ruta.
+ *
+ *  · Los archivos van en  public/images/...  y la ruta se escribe
+ *    sin "public", empezando por "/images/...".
+ *  · En el servidor importan las mayúsculas: ".JPG" no es ".jpg".
+ *  · Tamaño recomendado: lado mayor ~2200 px, JPG optimizado.
+ * ══════════════════════════════════════════════════════════════════ */
+
+/* ─── MARCA (todo el sitio) ─────────────────────────────────────── */
+export const brandImages = {
+  logo: "/images/logo_origenesBlanco.png", // logo completo (hero, footer, Google)
+  mark: "/images/logo-icono.png", // ícono solo (cierre, equipo)
+  share: "/images/BgPrincipal.JPG", // vista previa al compartir el enlace (WhatsApp, redes)
 } as const;
 
+/* ─── INICIO · Portada animada (Hero) ───────────────────────────────
+ * Se muestran en este orden al hacer scroll.
+ * position = punto de enfoque de la foto ("horizontal vertical").   */
+export const heroImages = [
+  { src: "/images/BgPrincipal.JPG", position: "50% 60%" },
+  { src: "/images/montana-cafe.jpg", position: "50% 50%" },
+  { src: "/images/cosecha-cafe.jpg", position: "45% 45%" },
+  { src: "/images/Seleccion_prep.jpg", position: "50% 40%" },
+  { src: "/images/cafe_2tasas.JPG", position: "50% 55%" },
+];
+
+/* ─── INICIO · Orígenes / Presencia (una foto por país) ─────────── */
 export const countryImages: Record<CountryKey, string> = {
-  colombia: images.landscape,
-  ecuador: images.crops,
-  panama: images.producer,
+  colombia: "/images/finca_Colombia.jpg",
+  ecuador: "/images/finca_Ecuador.JPG",
+  panama: "/images/finca_Panama.jpg",
 };
 
-/**
- * Fotografías de Alquimia (provisionales, licencia Unsplash — ver README).
- * Reemplazar por las fotos autorizadas de cada territorio cuando existan.
- */
+/* ─── INICIO · Colección (una foto por variedad) ────────────────── */
+export const varietyImages = {
+  caturra: "/images/caturra.jpg",
+  catuai: "/images/Catuai.jpg",
+  geisha: "/images/fruto-cafe.jpg",
+} as const;
+
+/* ─── INICIO · Cierre (fondo de la última sección) ──────────────── */
+export const closingImages = {
+  background: "/images/sifon-servicio.jpg",
+} as const;
+
+/* ─── NOSOTROS · Quiénes somos (collage) ────────────────────────── */
+export const aboutImages = {
+  main: "/images/montana-cafe.jpg", // foto grande
+  producer: "/images/Productores.jpg", // mediana, pie "productor"
+  selection: "/images/seleccion.JPG", // pequeña, pie "selección"
+} as const;
+
+/* ─── NOSOTROS · Misión y visión ────────────────────────────────── */
+export const missionImages = {
+  mission: "/images/mision1.JPG",
+  vision: "/images/catacion.jpg",
+} as const;
+
+/* ─── NOSOTROS · Personas ───────────────────────────────────────── */
+export const peopleImages = {
+  cover: "/images/portasa2.jpg", // portada a ancho completo
+  strip1: "/images/cosecha-cafe.jpg", // franja, foto izquierda
+  strip2: "/images/montana-cafe.jpg", // franja, foto derecha
+} as const;
+
+/* ─── NOSOTROS / EXPERIENCIA · Equipo ───────────────────────────────
+ * Las fotos de cada persona están arriba, en `team` (campo photo).  */
+
+/* ─── ALQUIMIA · Elementos ──────────────────────────────────────────
+ * Provisionales (licencia Unsplash — ver README). Reemplazar por las
+ * fotos autorizadas de cada territorio cuando existan.             */
 export const elementImages = {
   fire: "/images/alquimia/fuego.jpg",
   water: "/images/alquimia/agua.jpg",
@@ -165,8 +214,7 @@ export const elementImages = {
   air: "/images/alquimia/aire.jpg",
 } as const;
 
-export const varietyImages = {
-  caturra: images.cherries,
-  catuai: images.producer,
-  geisha: images.preparation,
+/* ─── PIE DE PÁGINA (todas las páginas) ─────────────────────────── */
+export const footerImages = {
+  background: "/images/jarra-aeropress.jpg",
 } as const;

@@ -5,3 +5,13 @@ out
 .env
 next-env.d.ts
 *.tsbuildinfo
+
+# Credenciales del formulario (no subir al repositorio)
+public/api/config.php
+origenes-hostinger.zip
+
+# Fotos originales sin optimizar (respaldo local)
+_imagenes-originales/
+
+# Versiones WebP generadas al compilar (scripts/optimize-images.mjs)
+public/_img/

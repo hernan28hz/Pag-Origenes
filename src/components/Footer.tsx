@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { Dictionary } from "@/content";
-import { WHATSAPP_NUMBER, commercialContacts, images, localHref, socialLinks, waLink, type Locale } from "@/content/site";
+import { WHATSAPP_NUMBER, brandImages, commercialContacts, footerImages, localHref, socialLinks, waLink, type Locale } from "@/content/site";
 import { WhatsAppIcon } from "./Icons";
 
 type Props = {
@@ -24,7 +24,7 @@ export function Footer({ dict, locale, standalone = false }: Props) {
       <div className="footer__grid">
         <div className="footer__brand">
           <Link href={localHref(locale, "")} className="footer__logo" aria-label={dict.a11y.home}>
-            <Image src={images.logo} alt="Orígenes Coffee" fill sizes="180px" />
+            <Image src={brandImages.logo} alt="Orígenes Coffee" fill sizes="180px" />
           </Link>
           <ul className="footer__meta">
             {footer.corporate.map((line) => (
@@ -102,7 +102,7 @@ export function Footer({ dict, locale, standalone = false }: Props) {
   return (
     <div className="footer-stage" data-header="dark">
       <div className="footer-stage__bg" aria-hidden="true">
-        <Image src={images.landscape} alt="" fill sizes="100vw" style={{ objectFit: "cover", objectPosition: "50% 70%" }} />
+        <Image src={footerImages.background} alt="" fill sizes="100vw" style={{ objectFit: "cover", objectPosition: "50% 70%" }} />
       </div>
       {glass}
     </div>

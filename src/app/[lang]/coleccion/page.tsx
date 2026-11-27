@@ -4,9 +4,10 @@ import { isLocale } from "@/content/site";
 import { pageMetadata } from "@/lib/page-meta";
 import { Footer } from "@/components/Footer";
 import { Alquimia } from "@/components/Alquimia";
+import { AlquimiaIntro } from "@/components/AlquimiaIntro";
 
 export function generateMetadata({ params }: { params: Promise<{ lang: string }> }) {
-  return pageMetadata(params, "alquimia");
+  return pageMetadata(params, "coleccion");
 }
 
 export default async function Page({ params }: { params: Promise<{ lang: string }> }) {
@@ -18,6 +19,7 @@ export default async function Page({ params }: { params: Promise<{ lang: string 
     <>
       <main id="contenido">
         <Alquimia dict={dict} locale={lang} />
+        <AlquimiaIntro dict={dict} />
       </main>
       <Footer dict={dict} locale={lang} standalone />
     </>

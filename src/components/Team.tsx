@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { useState } from "react";
 import type { Dictionary } from "@/content";
-import { images, team, waLink, type TeamMember } from "@/content/site";
+import { brandImages, team, waLink, type TeamMember } from "@/content/site";
 import { SplitLines } from "./SplitLines";
 import { PhoneIcon, WhatsAppIcon } from "./Icons";
 
@@ -35,7 +35,7 @@ function MemberCard({ m, dict, index }: { m: TeamMember; dict: Dictionary; index
                 {initials(m.name)}
               </span>
             ) : (
-              <Image src={images.mark} alt="" width={120} height={132} />
+              <Image src={brandImages.mark} alt="" width={120} height={132} />
             )}
             <span>{t.pendingPhoto}</span>
           </div>

@@ -91,7 +91,7 @@ export function ContactForm({ dict, locale }: { dict: Dictionary; locale: Locale
     setStatus("sending");
     setFailure("");
     try {
-      const res = await fetch("/api/contact", {
+      const res = await fetch("/api/contact.php", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ ...values, locale }),
@@ -114,7 +114,7 @@ export function ContactForm({ dict, locale }: { dict: Dictionary; locale: Locale
     return (
       <div className="form__success" ref={successRef} tabIndex={-1} role="status">
         <h3>{f.success.title}</h3>
-        <p className="lead" style={{ color: "rgba(242,236,225,.8)" }}>
+        <p className="lead" style={{ color: "rgba(255,255,255,.8)" }}>
           {f.success.text}
         </p>
         <div>

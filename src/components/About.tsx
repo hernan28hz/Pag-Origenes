@@ -1,7 +1,7 @@
 import Image from "next/image";
 import type { Dictionary } from "@/content";
 import Link from "next/link";
-import { images, localHref, type Locale } from "@/content/site";
+import { aboutImages, localHref, type Locale } from "@/content/site";
 import { SplitLines } from "./SplitLines";
 
 export function About({ dict, locale }: { dict: Dictionary; locale: Locale }) {
@@ -52,18 +52,18 @@ export function About({ dict, locale }: { dict: Dictionary; locale: Locale }) {
           <div className="about__collage">
             <figure className="about__c1">
               <div className="media mask-reveal h-full" data-parallax="0.14">
-                <Image className="media__img" src={images.landscape} alt={about.captions.landscape} fill sizes="(min-width: 960px) 50vw, 100vw" />
+                <Image className="media__img" src={aboutImages.main} alt={about.captions.landscape} fill sizes="(min-width: 960px) 50vw, 100vw" />
               </div>
             </figure>
             <figure className="about__c2">
               <div className="media mask-reveal h-full" data-depth="16" style={{ ["--d" as string]: "150ms" }}>
-                <Image className="media__img" src={images.producer} alt={about.captions.producer} fill sizes="(min-width: 960px) 25vw, 58vw" />
+                <Image className="media__img" src={aboutImages.producer} alt={about.captions.producer} fill sizes="(min-width: 960px) 25vw, 58vw" />
               </div>
               <figcaption>{about.captions.producer}</figcaption>
             </figure>
             <figure className="about__c3">
               <div className="media mask-reveal h-full" data-depth="16" style={{ ["--d" as string]: "300ms" }}>
-                <Image className="media__img" src={images.preparation} alt={about.captions.selection} fill sizes="(min-width: 960px) 22vw, 42vw" />
+                <Image className="media__img" src={aboutImages.selection} alt={about.captions.selection} fill sizes="(min-width: 960px) 22vw, 42vw" />
               </div>
               <figcaption>{about.captions.selection}</figcaption>
             </figure>

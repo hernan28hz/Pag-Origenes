@@ -1,6 +1,6 @@
 import Image from "next/image";
 import type { Dictionary } from "@/content";
-import { images } from "@/content/site";
+import { peopleImages } from "@/content/site";
 import { SplitLines } from "./SplitLines";
 
 export function People({ dict }: { dict: Dictionary }) {
@@ -9,7 +9,7 @@ export function People({ dict }: { dict: Dictionary }) {
     <section className="people" aria-labelledby="people-title">
       <div className="people__hero" data-header="dark">
         <div className="media" data-parallax="0.18">
-          <Image className="media__img" src={images.producer} alt="" fill sizes="100vw" style={{ objectPosition: "35% 40%" }} />
+          <Image className="media__img" src={peopleImages.cover} alt="" fill sizes="100vw" style={{ objectPosition: "35% 40%" }} />
         </div>
         <div className="people__hero-copy">
           <span className="eyebrow" style={{ color: "var(--gold-soft)" }} data-reveal>
@@ -27,10 +27,10 @@ export function People({ dict }: { dict: Dictionary }) {
             </p>
             <div className="people__strip">
               <div className="media mask-reveal" data-depth="14">
-                <Image className="media__img" src={images.cherries} alt="" fill sizes="(min-width: 960px) 30vw, 55vw" />
+                <Image className="media__img" src={peopleImages.strip1} alt="" fill sizes="(min-width: 960px) 30vw, 55vw" />
               </div>
               <div className="media mask-reveal" data-depth="14" style={{ ["--d" as string]: "200ms" }}>
-                <Image className="media__img" src={images.crops} alt="" fill sizes="(min-width: 960px) 24vw, 45vw" />
+                <Image className="media__img" src={peopleImages.strip2} alt="" fill sizes="(min-width: 960px) 24vw, 45vw" />
               </div>
             </div>
           </div>

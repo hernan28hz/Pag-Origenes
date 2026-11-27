@@ -1,22 +1,20 @@
 import type { Metadata, Viewport } from "next";
-import { Instrument_Serif, Manrope } from "next/font/google";
+import { Poppins } from "next/font/google";
 import { notFound } from "next/navigation";
 import type { ReactNode } from "react";
 import "../globals.css";
 import { getDictionary } from "@/content";
-import { SITE_URL, images, isLocale, locales } from "@/content/site";
+import { SITE_URL, brandImages, isLocale, locales } from "@/content/site";
 import { Header } from "@/components/Header";
 import { MotionProvider } from "@/components/MotionProvider";
 import { WhatsAppFloat } from "@/components/WhatsAppFloat";
 
-const display = Instrument_Serif({
+const poppins = Poppins({
   subsets: ["latin"],
-  weight: "400",
-  style: ["normal", "italic"],
-  variable: "--font-instrument",
+  weight: ["400", "700"],
+  variable: "--font-poppins",
   display: "swap",
 });
-const sans = Manrope({ subsets: ["latin"], variable: "--font-manrope", display: "swap" });
 
 export function generateStaticParams() {
   return locales.map((lang) => ({ lang }));
@@ -48,9 +46,9 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
       title: d.meta.title,
       description: d.meta.description,
       locale: lang === "es" ? "es_CO" : "en_US",
-      images: [{ url: images.landscape, width: 2528, height: 1696, alt: "Orígenes Coffee" }],
+      images: [{ url: brandImages.share, alt: "Orígenes Coffee" }],
     },
-    twitter: { card: "summary_large_image", title: d.meta.title, description: d.meta.description, images: [images.landscape] },
+    twitter: { card: "summary_large_image", title: d.meta.title, description: d.meta.description, images: [brandImages.share] },
   };
 }
 
@@ -64,13 +62,13 @@ export default async function LangLayout({ children, params }: { children: React
     "@type": "Organization",
     name: "Orígenes Coffee",
     url: `${SITE_URL}/${lang}`,
-    logo: `${SITE_URL}${images.logo}`,
+    logo: `${SITE_URL}${encodeURI(brandImages.logo)}`,
     foundingDate: "2017",
     description: dict.meta.description,
   };
 
   return (
-    <html lang={lang} className={`${display.variable} ${sans.variable} no-js`}>
+    <html lang={lang} className={`${poppins.variable} no-js`}>
       <body>
         <a className="skip-link" href="#contenido">
           {dict.a11y.skip}

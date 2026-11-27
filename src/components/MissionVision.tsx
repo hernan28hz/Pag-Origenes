@@ -1,6 +1,6 @@
 import Image from "next/image";
 import type { Dictionary } from "@/content";
-import { images } from "@/content/site";
+import { missionImages } from "@/content/site";
 
 export function MissionVision({ dict }: { dict: Dictionary }) {
   const { mission: m } = dict;
@@ -22,7 +22,7 @@ export function MissionVision({ dict }: { dict: Dictionary }) {
           </p>
           <div className="grid gap-10 md:grid-cols-[1fr_1.1fr] md:items-end">
             <div className="media mv__photo mask-reveal" data-parallax="0.12">
-              <Image className="media__img" src={images.preparation} alt="" fill sizes="(min-width: 768px) 30vw, 100vw" />
+              <Image className="media__img" src={missionImages.mission} alt="" fill sizes="(min-width: 768px) 30vw, 100vw" />
             </div>
             <p className="mv__statement--sm" data-reveal>
               {m.mission[1]}
@@ -52,7 +52,7 @@ export function MissionVision({ dict }: { dict: Dictionary }) {
           </p>
           <div className="grid gap-8">
             <div className="media aspect-[16/11] rounded mask-reveal" data-depth="18">
-              <Image className="media__img" src={images.bar} alt="" fill sizes="(min-width: 960px) 40vw, 100vw" />
+              <Image className="media__img" src={missionImages.vision} alt="" fill sizes="(min-width: 960px) 40vw, 100vw" />
             </div>
             <p className="mv__closing" data-reveal>
               {m.vision[2]}

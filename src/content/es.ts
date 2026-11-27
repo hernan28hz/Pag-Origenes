@@ -21,7 +21,7 @@ export const es = {
     { href: "", label: "Inicio" },
     { href: "nosotros", label: "Nosotros" },
     { href: "experiencia", label: "Experiencia" },
-    { href: "alquimia", label: "Alquimia" },
+    { href: "coleccion", label: "Colección" },
     { href: "contacto", label: "Contacto" },
   ],
   navCta: "Pida su muestra",
@@ -147,6 +147,14 @@ export const es = {
   alquimia: {
     index: "06 — Alquimia",
     brand: "Alquimia",
+    /** Sección descriptiva bajo el carrusel (bilingüe: se muestra igual en ES y EN). */
+    intro: {
+      eyebrow: "Alquimia · Una colección de Orígenes Coffee",
+      title: "Cuatro elementos.\nCuatro territorios.",
+      titleAlt: "Four elements. Four territories.",
+      text: "Alquimia reúne una selección de cafés de especialidad de Colombia, Ecuador y Panamá. El fuego, el agua, la tierra y el aire nos guían por los paisajes donde nacen estos cafés, desde los volcanes de Nariño hasta el bosque nublado del Chocó Andino.",
+      textAlt: "Alquimia brings together a selection of specialty coffees from Colombia, Ecuador and Panama. Fire, water, earth and air guide us through the landscapes where these coffees are born, from the volcanoes of Nariño to the cloud forest of the Chocó Andino.",
+    },
     title: "Cuatro elementos.\nCuatro territorios.",
     text: "Alquimia reúne una selección de cafés de especialidad de Colombia, Ecuador y Panamá. El fuego, el agua, la tierra y el aire nos guían por los paisajes donde nacen estos cafés, desde los volcanes de Nariño hasta el bosque nublado del Chocó Andino.",
     cta: "Consultar este origen",
@@ -289,7 +297,7 @@ export const es = {
       { href: "nosotros#mision", label: "Misión y visión" },
       { href: "experiencia", label: "Experiencia" },
       { href: "#origenes", label: "Países y sedes" },
-      { href: "alquimia", label: "Alquimia" },
+      { href: "coleccion", label: "Colección" },
       { href: "contacto", label: "Contacto" },
     ],
     corporateTitle: "Orígenes Coffee",

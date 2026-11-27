@@ -35,7 +35,8 @@ export function Header({ dict, locale }: Props) {
       ticking = false;
       const y = window.scrollY;
       setRevealed(!isHome || y > window.innerHeight * 0.3);
-      header.classList.toggle("is-hidden", y > lastY && y > window.innerHeight * 0.9);
+      // Se oculta al desplazar hacia abajo y vuelve al subir (o al llegar arriba).
+      if (Math.abs(y - lastY) > 4) header.classList.toggle("is-hidden", y > lastY && y > 60);
       lastY = y;
       const probe = document.elementsFromPoint(window.innerWidth / 2, 40).find((el) => el.closest("[data-header]"));
       header.dataset.theme = probe?.closest<HTMLElement>("[data-header]")?.dataset.header ?? "dark";

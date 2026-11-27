@@ -19,7 +19,7 @@ export const en: Dictionary = {
     { href: "", label: "Home" },
     { href: "nosotros", label: "About" },
     { href: "experiencia", label: "Team" },
-    { href: "alquimia", label: "Alquimia" },
+    { href: "coleccion", label: "Collection" },
     { href: "contacto", label: "Contact" },
   ],
   navCta: "Request a sample",
@@ -144,6 +144,14 @@ export const en: Dictionary = {
   alquimia: {
     index: "06 — Alquimia",
     brand: "Alquimia",
+    /** Sección descriptiva bajo el carrusel (bilingüe: se muestra igual en ES y EN). */
+    intro: {
+      eyebrow: "Alquimia · Una colección de Orígenes Coffee",
+      title: "Cuatro elementos.\nCuatro territorios.",
+      titleAlt: "Four elements. Four territories.",
+      text: "Alquimia reúne una selección de cafés de especialidad de Colombia, Ecuador y Panamá. El fuego, el agua, la tierra y el aire nos guían por los paisajes donde nacen estos cafés, desde los volcanes de Nariño hasta el bosque nublado del Chocó Andino.",
+      textAlt: "Alquimia brings together a selection of specialty coffees from Colombia, Ecuador and Panama. Fire, water, earth and air guide us through the landscapes where these coffees are born, from the volcanoes of Nariño to the cloud forest of the Chocó Andino.",
+    },
     title: "Four elements.\nFour territories.",
     text: "Alquimia brings together a selection of specialty coffees from Colombia, Ecuador and Panama. Fire, water, earth and air guide us through the landscapes where these coffees are born — from the volcanoes of Nariño to the cloud forest of the Chocó Andino.",
     cta: "Ask about this origin",
@@ -286,7 +294,7 @@ export const en: Dictionary = {
       { href: "nosotros#mision", label: "Mission & vision" },
       { href: "experiencia", label: "Experience" },
       { href: "#origenes", label: "Countries & offices" },
-      { href: "alquimia", label: "Alquimia" },
+      { href: "coleccion", label: "Collection" },
       { href: "contacto", label: "Contact" },
     ],
     corporateTitle: "Orígenes Coffee",

@@ -122,11 +122,11 @@ export function Presence({ dict }: { dict: Dictionary }) {
                 {c.role}
               </span>
               <h3 className="display presence__name">{c.name}</h3>
-              <p className="lead" style={{ color: "rgba(242,236,225,.8)" }}>
+              <p className="lead" style={{ color: "rgba(255,255,255,.8)" }}>
                 {c.description}
               </p>
               <div className="grid gap-3 mt-2">
-                <span className="tag" style={{ color: "rgba(242,236,225,.55)" }}>
+                <span className="tag" style={{ color: "rgba(255,255,255,.55)" }}>
                   {p.territoriesLabel}
                 </span>
                 <ul className="presence__terr">

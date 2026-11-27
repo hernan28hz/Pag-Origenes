@@ -1,14 +1,12 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import type { Dictionary } from "@/content";
-import { elementImages, localHref, type Locale } from "@/content/site";
+import { elementImages, type Locale } from "@/content/site";
 import { AlchemySymbol, type ElementKey } from "./AlchemySymbol";
-import { SplitLines } from "./SplitLines";
 import { ArrowIcon } from "./Icons";
 
 /**
@@ -25,7 +23,7 @@ import { ArrowIcon } from "./Icons";
  *    página hasta el tramo del elemento, y el scroll dispara la transición).
  *  - Con prefers-reduced-motion las transiciones son fundidos breves.
  */
-export function Alquimia({ dict, locale }: { dict: Dictionary; locale: Locale }) {
+export function Alquimia({ dict }: { dict: Dictionary; locale: Locale }) {
   const a = dict.alquimia;
   const els = a.elements;
   const N = els.length;
@@ -216,29 +214,8 @@ export function Alquimia({ dict, locale }: { dict: Dictionary; locale: Locale })
   const current = els[active];
 
   return (
-    <section id="alquimia" className="alq" data-el={current.key} aria-labelledby="alq-title">
+    <section id="alquimia" className="alq" data-el={current.key} aria-label={a.brand}>
       <div className="alq__glow" aria-hidden="true" />
-
-      <div className="section wrap alq__intro" data-header="dark">
-        <span className="eyebrow" style={{ color: "var(--el-soft)" }} data-reveal>
-          {a.index}
-        </span>
-        <p className="alq__brand" aria-hidden="true" data-reveal="fade">
-          {a.brand}
-        </p>
-        <div className="grid gap-8 lg:grid-cols-[1.1fr_1fr] lg:items-end">
-          <SplitLines id="alq-title" text={a.title} className="display display--lg alq__title" />
-          <div className="grid gap-6">
-            <p className="alq__text lead" data-reveal>
-              {a.text}
-            </p>
-            <p className="alq__hint" data-reveal>
-              <span className="alq__hint-line" aria-hidden="true" />
-              {a.scrollHint}
-            </p>
-          </div>
-        </div>
-      </div>
 
       {/* Tramo de scroll: la escena queda fija mientras se recorren los elementos */}
       <div ref={track} className="alqs" style={{ ["--n" as string]: N }} data-header="dark">
@@ -272,19 +249,10 @@ export function Alquimia({ dict, locale }: { dict: Dictionary; locale: Locale })
                     </p>
                     <p className="alqs__body alqs__fade">{el.body[0]}</p>
                     {el.body[1] && <p className="alqs__body alqs__body--more alqs__fade">{el.body[1]}</p>}
-                    <p className="alqs__role alqs__fade">
-                      <b>
-                        {a.roleLabel}: {el.role}
-                      </b>
-                      <span>{el.roleText}</span>
-                    </p>
                     <div className="alqs__actions alqs__fade">
                       <span className="alqs__badge" aria-hidden="true">
                         <AlchemySymbol el={key} className="is-drawn" />
                       </span>
-                      <Link className="btn btn--line alqs__cta" href={`${localHref(locale, "contacto")}?origen=${el.origin}`}>
-                        {a.cta} <ArrowIcon className="btn__arrow" />
-                      </Link>
                     </div>
                   </article>
                 );

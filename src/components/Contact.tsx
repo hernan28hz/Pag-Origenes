@@ -14,12 +14,12 @@ export function Contact({ dict, locale }: { dict: Dictionary; locale: Locale }) 
             {c.index}
           </span>
           <SplitLines id="contact-title" text={c.title} className="display display--lg" />
-          <p className="lead" style={{ color: "rgba(242,236,225,.78)" }} data-reveal>
+          <p className="lead" style={{ color: "rgba(255,255,255,.78)" }} data-reveal>
             {c.text}
           </p>
 
           <div className="grid gap-4 mt-4">
-            <h3 className="tag" style={{ color: "rgba(242,236,225,.55)" }}>
+            <h3 className="tag" style={{ color: "rgba(255,255,255,.55)" }}>
               {c.contactsTitle}
             </h3>
             <div className="contact__cards">

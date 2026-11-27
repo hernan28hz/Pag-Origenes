@@ -7,6 +7,8 @@ import { getDictionary } from "@/content";
 import { SITE_URL, brandImages, isLocale, locales } from "@/content/site";
 import { Header } from "@/components/Header";
 import { MotionProvider } from "@/components/MotionProvider";
+import { NavProgress } from "@/components/NavProgress";
+import { Preloader } from "@/components/Preloader";
 import { WhatsAppFloat } from "@/components/WhatsAppFloat";
 
 const poppins = Poppins({
@@ -68,8 +70,10 @@ export default async function LangLayout({ children, params }: { children: React
   };
 
   return (
-    <html lang={lang} className={`${poppins.variable} no-js`}>
+    <html lang={lang} className={`${poppins.variable} no-js`} data-scroll-behavior="smooth" suppressHydrationWarning>
       <body>
+        <Preloader />
+        <NavProgress />
         <a className="skip-link" href="#contenido">
           {dict.a11y.skip}
         </a>

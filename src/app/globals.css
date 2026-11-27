@@ -729,7 +729,38 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 }
 
 /* ─── Movimiento reducido ──────────────────────────────────────── */
+/* ─── PANTALLA DE CARGA (primera visita) ───────────────────────── */
+.preloader {
+  position: fixed; inset: 0; z-index: 1000; display: grid; place-items: center;
+  background: var(--ink); color: #efe8dc;
+  transition: opacity 0.8s var(--ease), visibility 0s linear 0.8s;
+  animation: preloaderFailsafe 0s linear 6s forwards; /* nunca queda bloqueada */
+}
+.no-preloader .preloader { display: none; }
+.preloader.is-done { opacity: 0; visibility: hidden; }
+.preloader__inner { display: grid; justify-items: center; gap: 28px; transition: transform 0.8s var(--ease); }
+.preloader.is-done .preloader__inner { transform: translateY(-10px) scale(0.98); }
+.preloader__logo { width: clamp(150px, 18vw, 210px); height: auto; animation: preloaderBreath 2.4s ease-in-out infinite; }
+.preloader__line { position: relative; display: block; width: 120px; height: 1px; overflow: hidden; background: rgba(239, 232, 220, 0.16); }
+.preloader__line i { position: absolute; inset: 0; background: var(--gold); transform: translateX(-100%); animation: preloaderLine 1.6s var(--ease-soft) infinite; }
+@keyframes preloaderBreath { 0%, 100% { opacity: 0.6; } 50% { opacity: 1; } }
+@keyframes preloaderLine { to { transform: translateX(100%); } }
+@keyframes preloaderFailsafe { to { opacity: 0; visibility: hidden; } }
+/* La entrada de la portada espera a que se retire la pantalla de carga */
+.is-preloading .hero-enter { animation-play-state: paused; }
+
+/* ─── RESPUESTA AL CAMBIAR DE SECCIÓN ──────────────────────────── */
+.navprogress { position: fixed; top: 0; left: 0; right: 0; z-index: 1001; height: 2px; pointer-events: none; opacity: 0; transition: opacity 0.3s; }
+.navprogress i { display: block; height: 100%; background: var(--gold); transform: scaleX(0); transform-origin: left; }
+.is-navigating .navprogress { opacity: 1; transition: opacity 0.2s 0.12s; }
+.is-navigating .navprogress i { transform: scaleX(0.85); transition: transform 2.6s cubic-bezier(0.1, 0.6, 0.2, 1) 0.12s; }
+.is-nav-done .navprogress { opacity: 0; transition: opacity 0.3s 0.15s; }
+.is-nav-done .navprogress i { transform: scaleX(1); transition: transform 0.2s; }
+.is-navigating, .is-navigating a { cursor: progress; }
+
 @media (prefers-reduced-motion: reduce) {
+  .preloader__logo, .preloader__line i { animation: none; }
+  .preloader__line { display: none; }
   *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; transition-delay: 0ms !important; }
   [data-reveal], .line__inner, .hero-enter { opacity: 1 !important; transform: none !important; }
   .mask-reveal { clip-path: none !important; }

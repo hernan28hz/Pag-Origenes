@@ -9,7 +9,7 @@ export function People({ dict }: { dict: Dictionary }) {
     <section className="people" aria-labelledby="people-title">
       <div className="people__hero" data-header="dark">
         <div className="media" data-parallax="0.18">
-          <Image className="media__img" src={peopleImages.cover} alt="" fill sizes="100vw" style={{ objectPosition: "35% 40%" }} />
+          <Image className="media__img" src={peopleImages.cover} alt="" fill sizes="(orientation: portrait) 150vh, 100vw" style={{ objectPosition: "35% 40%" }} />
         </div>
         <div className="people__hero-copy">
           <span className="eyebrow" style={{ color: "var(--gold-soft)" }} data-reveal>

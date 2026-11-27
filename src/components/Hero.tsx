@@ -104,7 +104,7 @@ export function Hero({ dict }: { dict: Dictionary }) {
               src={f.src}
               alt=""
               fill
-              sizes="100vw"
+              sizes="(orientation: portrait) 150vh, 100vw"
               priority={i === 0}
               quality={80}
               className="hero__img"

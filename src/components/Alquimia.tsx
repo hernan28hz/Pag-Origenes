@@ -223,7 +223,7 @@ export function Alquimia({ dict }: { dict: Dictionary; locale: Locale }) {
           {/* Fondos a pantalla completa */}
           {els.map((el, i) => (
             <div key={el.key} className="alqs__bg" aria-hidden="true">
-              <Image src={elementImages[el.key as ElementKey]} alt="" fill sizes="100vw" quality={78} loading={i === 0 ? "eager" : "lazy"} />
+              <Image src={elementImages[el.key as ElementKey]} alt="" fill sizes="(orientation: portrait) 150vh, 100vw" quality={78} {...(i === 0 ? { priority: true } : { loading: "lazy" as const })} />
             </div>
           ))}
           <div className="alqs__shade" aria-hidden="true" />

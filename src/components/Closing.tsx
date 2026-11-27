@@ -10,7 +10,7 @@ export function Closing({ dict, locale }: { dict: Dictionary; locale: Locale }) 
   return (
     <section className="closing" data-header="dark" aria-labelledby="closing-title">
       <div className="media" data-parallax="0.12">
-        <Image className="media__img" src={closingImages.background} alt="" fill sizes="100vw" style={{ objectPosition: "50% 55%" }} />
+        <Image className="media__img" src={closingImages.background} alt="" fill sizes="(orientation: portrait) 150vh, 100vw" style={{ objectPosition: "50% 55%" }} />
       </div>
       <div className="closing__copy">
         <Image
